@@ -9,13 +9,13 @@
 //Format des données fournies
 typedef struct{
     int id_accident;                      
-    short annee;                           
-    short annee_naissance;                 
+    int annee;                           
+    int annee_naissance;                 
     char id_vehicule[TAILLE_ID_VEHICULE];  
     char emplacement;                      
-    char type_usager;                      
+    int type_usager;   //usagers noter comme des int (plus facile a gerer)              
     char gravite;                          
-    char genre;                           
+    int genre;  //pareil pour type_usagers                         
     char trajet;                          
 } LigneCSV;
 
@@ -39,8 +39,11 @@ typedef struct{
 
 typedef struct Victime{
     struct Victime* suivant;
-    short annee
+    int annee;
 
 } Victime;
 
+typedef struct Vehicule{
+    struct Victime* v;
+    int identifiant;
 #endif
