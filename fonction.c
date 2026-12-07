@@ -26,23 +26,6 @@ int lire_entier(int min, int max){
   return nombre;
 }
 
-
-int choix(){
-  int choix;
-  int resultat;
-  printf("Choisissez un nombre parmis les suivants: \n 1: Years data \n2: AGE_DATA \n 3:CRASH_DATA \n")
-  resultat = scanf("%d",&choix)
-  while(resultat != 1 || (choix != 1 && choix != 2 && choix != 3)){
-    if(resultat == EOF){
-      exit(1);
-    }
-    vider_buffer();
-    printf("Le chiffre rentré n'est pas possible merci de choisir parmis les possibilités suivantes: \n 1: Years data \n2: AGE_DATA \n 3:CRASH_DATA \n")
-  resultat = scanf("%d",&choix)
-   }
-  vider_buffer();
-  return choix;
-}
 int max2(int a, int b){
   if(a > b){
     return a;
