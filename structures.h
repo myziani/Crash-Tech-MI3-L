@@ -46,4 +46,12 @@ typedef struct Victime{
 typedef struct Vehicule{
     struct Victime* v;
     int identifiant;
+
+typedef struct NoeudId{
+    struct NoeudId* fg;
+    struct NoeudId* fd;
+    int id;
+    int equilibre;     //hauteur sous-arbre droit - hauteur sous-arbre gauche
+} NoeudId;
+
 #endif
