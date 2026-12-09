@@ -13,7 +13,7 @@ typedef struct{
     int id_vehicule;  
     int emplacement;                      
     int type_usager;   //usagers noter comme des int (plus facile a gerer)              
-    char gravite;                          
+    int gravite;                          
     int genre;  //pareil pour type_usagers                         
     int trajet;                          
 } LigneCSV;
@@ -46,7 +46,7 @@ typedef struct Victime{
 typedef struct Vehicule{
     struct Victime* v;
     int identifiant;
-
+} Vehicule;
 
 typedef struct NoeudId{
     struct NoeudId* fg;
