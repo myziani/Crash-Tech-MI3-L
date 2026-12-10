@@ -28,14 +28,15 @@ typedef struct{
     int nbr_gravite_inconnue;   //gravité 0 ou -1 dans le fichier (non renseignée)
 } DonneesAnnee;
 
-// Represente les statistiques pour un âge donne
-typedef struct{
-    int nbr_total;
-    int nbr_indemnes;
-    int nbr_tues;
-    int nbr_blesses_graves;
-    int nbr_blesses_legers;
-} DonneesAge;
+//Un maillon de la liste chainée = un age.
+//comptes[type][genre] : nombre de personnes de cet age
+//  type  : 0 conducteur, 1 passager, 2 piéton, 3 autre
+//  genre : 0 masculin,   1 féminin,   2 autre
+typedef struct NoeudAge{
+    struct NoeudAge* suivant;
+    unsigned char age;          //de 0 à AGE_MAX, tient dans un unsigned char
+    int comptes[4][3];
+} NoeudAge;
 
 typedef struct Victime{
     struct Victime* suivant;
