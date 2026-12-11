@@ -38,16 +38,37 @@ typedef struct NoeudAge{
     int comptes[4][3];
 } NoeudAge;
 
+//Une victime d'un vehicule (CRASH_DATA).
+//On prend des petits types parce qu'il y a presque 3 millions de victimes :
+//la structure fait 16 octets au lieu de 32.
 typedef struct Victime{
     struct Victime* suivant;
-    int annee;
-
+    short annee_naissance;      //0 = non renseignee
+    signed char emplacement;
+    signed char type_usager;
+    signed char gravite;
+    signed char genre;
 } Victime;
 
+//Un vehicule implique dans un accident (CRASH_DATA).
+//Il contient la liste chainee de ses victimes.
 typedef struct Vehicule{
-    struct Victime* v;
-    int identifiant;
+    struct Victime* victimes;
+    struct Vehicule* suivant;
+    short identifiant;
+    signed char trajet;         //0 ou -1 = non renseigne
 } Vehicule;
+
+//Un noeud de l'AVL des accidents (CRASH_DATA).
+//cle = annee * 100000000 + id_accident (exemple : 200500000001)
+//comme ca l'accident 1 de 2005 et l'accident 1 de 2006 sont bien differents.
+typedef struct NoeudAccident{
+    long long cle;
+    Vehicule* vehicules;
+    struct NoeudAccident* fg;
+    struct NoeudAccident* fd;
+    signed char equilibre;     //hauteur sous-arbre droit - hauteur sous-arbre gauche
+} NoeudAccident;
 
 typedef struct NoeudId{
     struct NoeudId* fg;
