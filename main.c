@@ -4,6 +4,7 @@
 #include "structures.h"
 #include "year_data.h"
 #include "age_data.h"
+#include "crash_data.h"
 
 int main(int argc, char** argv){
   if(argc != 3){
@@ -19,7 +20,7 @@ int main(int argc, char** argv){
     age_data(argv[2]);
   }
   else if(strcmp(argv[1], "CRASH_DATA") == 0){
-    printf("Le traitement %s n'est pas encore disponible\n", argv[1]);
+    crash_data(argv[2]);
   }
   else{
     printf("Erreur : traitement \"%s\" inconnu\n", argv[1]);
