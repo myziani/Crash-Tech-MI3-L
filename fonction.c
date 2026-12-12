@@ -11,8 +11,7 @@ void vider_buffer(){
 }
 
 //Lit un entier entre min et max. On relit tant que la saisie n'est pas valide.
-//On lit le nombre PUIS le caractère juste après : on n'accepte que si c'est la fin
-//de la ligne, comme ça "1.2", "12abc" ou "5 x" sont refusés.
+//On lit le nombre PUIS le caractère juste après : on n'accepte que si c'est la fin de la ligne
 int lire_entier(int min, int max){
   int nombre;
   char c;
