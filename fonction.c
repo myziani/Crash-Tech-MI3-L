@@ -22,7 +22,7 @@ int lire_entier(int min, int max){
     valide = 0;
     resultat = scanf("%d%c", &nombre, &c);
 
-    if(resultat == EOF){                     //plus rien à lire (Ctrl+D) : on quitte
+    if(resultat == EOF){                     //plus rien à lire : on quitte
       printf("\nBye !\n");
       exit(0);
     }
