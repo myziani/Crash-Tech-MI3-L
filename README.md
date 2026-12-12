@@ -35,6 +35,13 @@ Exemples :
 ./crashTech CRASH_DATA cy_crash_tech_big_sorted.csv
 ```
 
+Les deux fichiers de données utilisés pour les tests sont **inclus dans ce dépôt**,
+à côté du code, il n'y a donc rien à télécharger :
+
+- `cy_crash_tech_big_sorted.csv` : le jeu de données complet (2 887 353
+  personnes impliquées), lignes triées ;
+- `cy_crash_tech_big_shuffled.csv` : les mêmes données, lignes dans le désordre.
+
 Dans les trois cas le fichier n'est lu qu'une seule fois au démarrage, puis on
 peut faire autant de consultations qu'on veut. On tape `0` pour quitter. Si la
 saisie est invalide (une lettre, un nombre hors limites), le programme redemande
@@ -171,9 +178,8 @@ dynamiques sont libérées. Vérifié avec valgrind sur les trois traitements :
 
 ## Limitations
 
-- Les années en dehors de 2005-2024 ne sont pas traitées, conformément au sujet.
+- Dans YEAR_DATA, les lignes dont l'année est en dehors de 2005-2024 sont
+  ignorées (leur nombre est affiché), conformément au sujet.
 - Un nombre trop grand pour un `int` (plus de 10 chiffres) est détecté comme une
   valeur impossible, mais la valeur affichée dans le message d'erreur est fausse,
   car `fscanf` ne permet pas de détecter ce débordement.
-- Avec le fichier complet, CRASH_DATA occupe environ 160 Mo de mémoire et le
-  chargement prend quelques secondes.
